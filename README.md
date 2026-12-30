@@ -45,3 +45,5 @@ docker compose -f deploy/compose.yaml config
 La PulTica Community se distribuye bajo la licencia GNU Affero General Public License v3 (AGPLv3). Al ofrecer una versión modificada como servicio de red, las modificaciones deben estar disponibles conforme a esa licencia.
 
 Consulte [LICENSE](./LICENSE) para el texto completo de la licencia y [TRADEMARK.md](./TRADEMARK.md) para la política de nombre y activos gráficos.
+
+Las normas para contribuir, el DCO y el reporte responsable están en [CONTRIBUTING.md](./CONTRIBUTING.md) y [SECURITY.md](./SECURITY.md).

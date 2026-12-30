@@ -13,7 +13,8 @@ COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 FROM python:3.12-slim AS backend
 
 WORKDIR /app
-RUN pip install --no-cache-dir "fastapi>=0.110,<1" "uvicorn[standard]>=0.29,<1" "python-multipart>=0.0.9"
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY backend/app/ /app/app/
 COPY deploy/run_api.py /app/run_api.py
 COPY deploy/backup.py /app/backup.py
