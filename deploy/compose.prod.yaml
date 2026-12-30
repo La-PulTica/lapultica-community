@@ -1,0 +1,37 @@
+name: lapultica-prod
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: backend
+    environment:
+      POS_DB_PATH: /data/pos.db
+      POS_MEDIA_DIR: /media
+      POS_BACKUP_DIR: /backups
+      POS_BACKUP_RETENTION_DAYS: ${POS_BACKUP_RETENTION_DAYS:-14}
+    expose:
+      - "8000"
+    restart: unless-stopped
+    volumes:
+      - lapultica-prod-data:/data
+      - lapultica-prod-media:/media
+      - ${PROD_BACKUP_DIR:-./backups/prod}:/backups
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: frontend
+    depends_on:
+      - api
+    ports:
+      - "${PROD_WEB_PORT:-8086}:80"
+    restart: unless-stopped
+
+volumes:
+  lapultica-prod-data:
+    name: lapultica-prod-data
+  lapultica-prod-media:
+    name: lapultica-prod-media

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.db-wal
+*.db-shm
+deploy/backups/
+
+# Node / Frontend
+node_modules/
+dist/
+.env
+.env.local
+
+# Media / Tandas de fotos crudas
+media/
+fotos_tandas/
+*.jpg
+*.jpeg
+*.png
+
+# OS
+.DS_Store
+Thumbs.db

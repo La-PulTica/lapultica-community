@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: backend
+    environment:
+      POS_DB_PATH: /data/pos.db
+      POS_MEDIA_DIR: /media
+    expose:
+      - "8000"
+    restart: unless-stopped
+    volumes:
+      - pos-data:/data
+      - pos-media:/media
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: frontend
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8085}:80"
+    restart: unless-stopped
+
+volumes:
+  pos-data:
+  pos-media:
